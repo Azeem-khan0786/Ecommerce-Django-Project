@@ -1,0 +1,46 @@
+{% extends "Alibaba/base.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %} Search Page{% endblock  %}
+{% block content %}
+{% include "Alibaba/navbar.html" %}
+
+ 
+ <div class="container my-4">
+    {% if products %}
+        {% comment %} <h2 class="mb-4 text-center">Products in Category: {{ category }}</h2> {% endcomment %}
+        <div class="row">
+            {% for product in products %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    {% if product.product_image.all %}
+                        <img src="{{ product.product_image.url }}" class="card-img-top" alt="{{ product.title }}">
+                    {% else %}
+                        <img src="https://via.placeholder.com/300x200?text=No+Image" class="card-img-top" alt="No image">
+                    {% endif %}
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title"><b>{{ product.title }}</b></h5>
+                        <h5 class="card-title">{{ product.category.name }}</h5>
+                        <p class="card-text text-muted mb-2">
+                            ${{ product.selling_price }}
+                            {% if product.discount %}
+                                <span class="text-danger">({{ product.discount }}% off)</span>
+                            {% endif %}
+                        </p>
+                        <p class="card-text text-truncate">{{ product.description }}</p>
+                        {% comment %} <a href="{% url 'product_detail' product.id %}" class="btn btn-primary mt-auto">View Product</a> {% endcomment %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-center mt-5">No products found for category: <strong>{{ category }}</strong></p>
+    {% endif %}
+</div>
+
+ 
+
+{% include "Alibaba/footer.html" %}
+ 
+{% endblock  %}

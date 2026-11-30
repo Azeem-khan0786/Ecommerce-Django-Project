@@ -1,0 +1,6 @@
+
+{
+    "python.defaultInterpreterPath": "${workspaceFolder}/sellenv/Scripts/python.exe",
+    "python.terminal.activateEnvironment": true,
+    "python-envs.terminal.autoActivationType": "command"
+}
