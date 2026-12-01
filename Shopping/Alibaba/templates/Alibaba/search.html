@@ -6,6 +6,7 @@
 {% include "Alibaba/navbar.html" %}
 
  
+<<<<<<< HEAD
  <div class="container my-4">
     {% if products %}
         {% comment %} <h2 class="mb-4 text-center">Products in Category: {{ category }}</h2> {% endcomment %}
@@ -39,6 +40,20 @@
     {% endif %}
 </div>
 
+=======
+ <div class="container m-auto w-25 ">
+    {% if products %}
+        <h2>Products in Category: {{ category }}</h2>
+        <ul>
+            {% for product in products %}
+                <li>{{ product.title }} - ${{ product.selling_price }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No products found for category: {{ category }}</p>
+    {% endif %}
+ </div>
+>>>>>>> 7cf5a6f0e875bf2e8586cbc2edea410a68a7abd3
  
 
 {% include "Alibaba/footer.html" %}

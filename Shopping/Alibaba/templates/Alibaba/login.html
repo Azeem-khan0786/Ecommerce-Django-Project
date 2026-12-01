@@ -1,10 +1,15 @@
 {% extends "Alibaba/base.html" %}
 {% load crispy_forms_tags %}
+<<<<<<< HEAD
 {% load widget_tweaks %}
+=======
+
+>>>>>>> 7cf5a6f0e875bf2e8586cbc2edea410a68a7abd3
 {% block title %} Login form{% endblock  %}
 {% block content %}
 {% include "Alibaba/navbar.html" %}
 
+<<<<<<< HEAD
  <div class="amazon-logo">Alibaba<span style="color: orange; margin-top:5px;">.in</span></div>
 <div class="login-box bg-white">
    
@@ -66,4 +71,21 @@
         }
     </style> 
 
+=======
+ <h3 class="text-center  ">Login Form</h3><br>
+ <div class="container m-auto w-25 ">
+    <form action="" method="post">
+        {% csrf_token %}
+        {{login_form|crispy}}
+        
+        <button class="btn btn-primary  w-100" type="submit">Submit</button>
+        {% comment %} <h3 class="text-center ">{{messages}}</h3><br><br><br> {% endcomment %}
+
+     </form>
+ </div>
+ 
+
+{% include "Alibaba/footer.html" %}
+ 
+>>>>>>> 7cf5a6f0e875bf2e8586cbc2edea410a68a7abd3
 {% endblock  %}

@@ -11,7 +11,10 @@ https://docs.djangoproject.com/en/4.2/ref/settings/
 """
 
 from pathlib import Path
+<<<<<<< HEAD
 import dj_database_url
+=======
+>>>>>>> 7cf5a6f0e875bf2e8586cbc2edea410a68a7abd3
 import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -27,7 +30,11 @@ SECRET_KEY = 'django-insecure-(-(n)ng^96h9$dp86uog)+97-#*j3lj7upfm9jlp1ts3=@fwf8
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
+<<<<<<< HEAD
 ALLOWED_HOSTS = ['127.0.0.1','.onrender.com', 'localhost']
+=======
+ALLOWED_HOSTS = []
+>>>>>>> 7cf5a6f0e875bf2e8586cbc2edea410a68a7abd3
 
 
 # Application definition
@@ -39,6 +46,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+<<<<<<< HEAD
     # 'Alibaba',
     "crispy_forms",
     "crispy_bootstrap4",
@@ -46,6 +54,11 @@ INSTALLED_APPS = [
     'paypal.standard.ipn', # paypal app intalled
     'rest_framework',
     'Alibaba.apps.AlibabaConfig', # app for activate signals
+=======
+    'Alibaba',
+    "crispy_forms",
+    "crispy_bootstrap4",
+>>>>>>> 7cf5a6f0e875bf2e8586cbc2edea410a68a7abd3
   
 
 ]
@@ -77,10 +90,13 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+<<<<<<< HEAD
                 'Alibaba.context_processors.get_items_count',
                 'Alibaba.context_processors.get_category_list',
 
                 
+=======
+>>>>>>> 7cf5a6f0e875bf2e8586cbc2edea410a68a7abd3
             ],
         },
     },
@@ -94,6 +110,7 @@ WSGI_APPLICATION = 'Shopping.wsgi.application'
 
 DATABASES = {
     'default': {
+<<<<<<< HEAD
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': os.environ.get('POSTGRES_DB', 'ecommerce_db'),
         'USER': os.environ.get('POSTGRES_USER', 'postgres'),
@@ -108,6 +125,13 @@ if os.environ.get("RENDER"):
         "default": dj_database_url.parse(os.environ["DATABASE_URL"])
     }
 
+=======
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }
+}
+
+>>>>>>> 7cf5a6f0e875bf2e8586cbc2edea410a68a7abd3
 
 # Password validation
 # https://docs.djangoproject.com/en/4.2/ref/settings/#auth-password-validators
@@ -144,12 +168,16 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/4.2/howto/static-files/
 
 STATIC_URL = 'static/'
+<<<<<<< HEAD
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+=======
+>>>>>>> 7cf5a6f0e875bf2e8586cbc2edea410a68a7abd3
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+<<<<<<< HEAD
 
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, "Shopping", "static"),  # Ensure this path is correct
@@ -170,3 +198,11 @@ LOGIN_URL = '/login/'
 
 
 
+=======
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]
+
+MEDIA_ROOT = os.path.join(BASE_DIR, "media")
+MEDIA_URL = "/media/"
+>>>>>>> 7cf5a6f0e875bf2e8586cbc2edea410a68a7abd3

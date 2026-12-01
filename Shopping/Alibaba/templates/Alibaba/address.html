@@ -5,6 +5,7 @@
 {% block content %}
 {% include "Alibaba/navbar.html" %}
 <div class="container my-5">
+<<<<<<< HEAD
 <h4 class="mb-4">Select a Delivery Address</h4>
 <h5 class="card-title">{{ request.user.get_full_name|default:request.user.username }}</h5>
 <h5>Your Default Billing Address</h5>
@@ -82,6 +83,48 @@
         <button type="submit" class="btn btn-primary">Save Address</button>
       </form>
     {% endif %}
+=======
+    <div class="row">
+       {% comment %} <h3 class="">Welcome <span class="text-capitalize">{{request.user}}</span></h3> Root user {% endcomment %}
+
+    </div>
+
+ <div class="col-sm-2 border-end">
+
+    <ul class="list-unstyled">
+        <li class="d-grid"><a href="{% url 'profile' %}" class="btn ">Profile </a></li>
+        <li class="d-grid"><a href="{% url 'address' %}" class="btn btn-primary">Address</a></li>
+    </ul>
+ </div>
+ <div class="col-sm-8 offset-sm-2">
+  <div class="row">
+    {% for x in add %}
+    <div class="col-sm-6">
+      <div class="card m2">
+        <div class="card-body">
+          {% comment %} <h3>Address {{forloop.counter}}</h3> {% endcomment %}
+          {% comment %} <p>Id{{x.id}}</p>  {% endcomment %}
+          {% comment %} <p>User  {{x.user}}</p> 
+                if u want to root user of profile record {% endcomment %}
+          <p>Name {{x.name}}</p>
+          
+          <p>Location {{x.location}}</p>
+          <p>Mobile {{x.mobile}}</p>
+          <p>City {{x.city}}</p>
+          <p>State {{x.state}}</p>
+          <p>Pincode {{x.zipcode}}</p>
+        </div>
+        <p class="text-center"><a href="{% url "updateProfile" x.pk %}" type="submit" class="btn btn-success"  >Update</a></p>
+      </div>
+    </div>
+    
+ {% endfor %}
+  </div>
+    
+ </div>
+</div>
+
+>>>>>>> 7cf5a6f0e875bf2e8586cbc2edea410a68a7abd3
 {% include "Alibaba/footer.html" %}
  
 {% endblock  %}

@@ -1,11 +1,15 @@
 from django.db import models
 from django.contrib.auth.models import User
+<<<<<<< HEAD
 from django.contrib.auth import get_user_model
 from datetime import datetime 
 from django.utils import timezone
 from django.core.validators import RegexValidator
 from django.core.exceptions import ValidationError
 from decimal import Decimal
+=======
+
+>>>>>>> 7cf5a6f0e875bf2e8586cbc2edea410a68a7abd3
 # Create your models here.
 Catagories_Choice=(('PNT','pents'),
                    ('ST','Shirts'),
@@ -14,7 +18,11 @@ Catagories_Choice=(('PNT','pents'),
                    ('SA','Sarees'),
                    ('WA','Wallets'),
                      )
+<<<<<<< HEAD
 # field for ProfileModel 
+=======
+# field for CustomerModel 
+>>>>>>> 7cf5a6f0e875bf2e8586cbc2edea410a68a7abd3
 STATE_CHOICES=(('AP' , 'Andhra Pradesh'),
 ('AR' , 'Arunachal Pradesh'),
 ('AS' , 'Assam'),
@@ -53,6 +61,7 @@ STATE_CHOICES=(('AP' , 'Andhra Pradesh'),
 ('PY' , 'Puducherry'),
 )
 
+<<<<<<< HEAD
 # Stock_Choices
 Stock_Choices = (
     ('in_stock' ,'Available Stock'),
@@ -228,3 +237,60 @@ class Profilemodel(models.Model):
     class Meta:
         managed = False
         db_table = 'profilemodel'
+=======
+class ProductModel(models.Model):
+    title=models.CharField(max_length=70)
+    selling_price=models.FloatField()
+    discount=models.FloatField()
+    description=models.TextField(max_length=200)
+    catagory = models.CharField(choices=Catagories_Choice, max_length=5,blank=True, null=True)
+    product_image=models.ImageField(upload_to='proImage',blank=True,null=True)
+    composition=models.TextField()
+
+    def __str__(self):
+        return f"{self.title} "
+    
+class CustomerModel(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE, primary_key=True)
+    name = models.CharField(max_length=100)
+    location = models.CharField(max_length=255)
+    city = models.CharField(max_length=255)
+    mobile = models.IntegerField()
+    zipcode = models.IntegerField()
+    state = models.CharField(max_length=2, choices=STATE_CHOICES)
+
+    def __str__(self): # Here
+        return self.name + " " + self.location
+    class Meta:
+        unique_together=('user',)
+
+# models for add cart 
+class CartItemModel(models.Model):
+    user=models.ForeignKey(User,on_delete=models.CASCADE)
+    product=models.ForeignKey(ProductModel,on_delete=models.CASCADE)
+    quantity=models.PositiveIntegerField(default=0)
+    
+    
+    def __str__(self) -> str:
+        return f'{self.quantity} * {self.product.title}'
+
+class PaymentModel(models.Model):
+    user=models.ForeignKey(User,on_delete=models.CASCADE)
+    amount=models.FloatField()
+    razorpay_order_id=models.CharField(max_length=100,blank=True,null=True)
+    razorpay_payment_status=models.CharField(max_length=100,blank=True,null=True)
+    razorpay_payment_id=models.CharField(max_length=100,blank=True,null=True)
+    paid=models.BinaryField()
+
+class OrderPlacedModel(models.Model):
+    user=models.ForeignKey(User,on_delete=models.CASCADE)
+    customer=models.ForeignKey(CustomerModel,on_delete=models.CASCADE)
+    product=models.ForeignKey(ProductModel,on_delete=models.CASCADE)
+    ordered_date=models.DateTimeField(auto_created=True)
+    quantity=models.PositiveIntegerField(default=1)
+    status=models.CharField(max_length=50,choices=STATE_CHOICES,default='Pending')
+    payment=models.ForeignKey(PaymentModel,on_delete=models.CASCADE,default='')
+    @property
+    def total_cost(self):
+        return self.quantity * self.product.discount
+>>>>>>> 7cf5a6f0e875bf2e8586cbc2edea410a68a7abd3

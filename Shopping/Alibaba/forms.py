@@ -1,4 +1,5 @@
 from django import forms
+<<<<<<< HEAD
 from .models import *
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm,PasswordChangeForm
 from django.contrib.auth.models import User
@@ -12,6 +13,15 @@ PAYMENT_CHOICES = (
     ('COD','Cash on Delivery'),
 )
 #Registration f
+=======
+from .models import ProductModel,CustomerModel
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm,PasswordChangeForm
+from django.contrib.auth.models import User
+# from captcha.fields import ReCaptchaField 
+# from captcha.widgets import ReCaptchaV2Checkbox 
+
+#Registration form 
+>>>>>>> 7cf5a6f0e875bf2e8586cbc2edea410a68a7abd3
 class RegistrationForm(UserCreationForm):
     class Meta:
         model=User
@@ -20,12 +30,17 @@ class RegistrationForm(UserCreationForm):
         widgets={
            
             'email':forms.EmailInput(attrs={'class':'form-control','placeholder':'Enter your email'}),
+<<<<<<< HEAD
+=======
+           
+>>>>>>> 7cf5a6f0e875bf2e8586cbc2edea410a68a7abd3
 
         }
 
 class LoginForm(forms.Form):
     username = forms.CharField(max_length=63,widget=forms.TextInput(attrs={'class':'form-control bg-smoke','placeholder':'username1'}))
     password = forms.CharField(max_length=63, widget=forms.PasswordInput(attrs={'class':'form-control','placeholder':'password'}))
+<<<<<<< HEAD
 
 class CategoryForm(forms.ModelForm):
     class Meta:
@@ -94,6 +109,24 @@ class ProfileForm(forms.ModelForm):
                 'class': 'form-file'
             }),
         }      
+=======
+    feedback = forms.CharField(widget=forms.Textarea) 
+    # captcha = ReCaptchaField(widget=ReCaptchaV2Checkbox)
+     
+class CustomerProfileForm(forms.ModelForm):
+    class Meta:
+        model=CustomerModel
+        fields= ('name','location','city', 'mobile','zipcode','state')
+        widgets={'name':forms.TextInput(attrs={'class':'form-control'}),
+                 'location':forms.TextInput(attrs={'class':'form-control'}),
+                 'city':forms.TextInput(attrs={'class':'form-control'}),
+                 'mobile':forms.NumberInput(attrs={'class':'form-control'}),
+                 'zipcode':forms.NumberInput(attrs={'class':'form-control'}),
+                 'state':forms.Select(attrs={'class':'form-control'}),
+
+                 }
+        
+>>>>>>> 7cf5a6f0e875bf2e8586cbc2edea410a68a7abd3
 class ChangePasswordForm(PasswordChangeForm):
     old_password = forms.CharField(
         strip=False,
@@ -114,6 +147,7 @@ class ChangePasswordForm(PasswordChangeForm):
     )
                                  
                                  
+<<<<<<< HEAD
 # CheckOutForm            
 class CheckoutForm(forms.Form):
 
@@ -125,3 +159,6 @@ class AddressForm(forms.ModelForm):
         model = Address
         exclude = ('user',)
 
+=======
+            
+>>>>>>> 7cf5a6f0e875bf2e8586cbc2edea410a68a7abd3
