@@ -1,5 +1,4 @@
-
-services:
+﻿services:
   django:
     build: .
     container_name: django_container
