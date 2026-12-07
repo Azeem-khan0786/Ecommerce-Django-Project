@@ -1,0 +1,29 @@
+
+name: CI Learning Workflow
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  learn-github-actions:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Step 1 - Print welcome message
+        run: echo "Hello from GitHub Actions"
+
+      - name: Step 2 - Show runner information
+        run: echo "GitHub is executing this job on its runner"
+
+      - name: Step 3 - Check Python version
+        run: python --version
+
+      - name: Checkout  Ecommerce repository
+        uses: actions/checkout@v7
+
+      - name: Setup Python version  
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12.8'
