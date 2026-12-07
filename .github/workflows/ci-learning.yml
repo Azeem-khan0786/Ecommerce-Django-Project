@@ -18,7 +18,9 @@ jobs:
         run: echo "GitHub is executing this job on its runner"
 
       - name: Step 3 - Check Python version
-        run: python --version
+        run: |
+          python --version
+          pip --version
 
       - name: Checkout  Ecommerce repository
         uses: actions/checkout@v7
@@ -27,3 +29,11 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+
+      - name: Install Dependencies in Github Actions
+        run: |
+         python -m pip install --upgrade pip    
+         python -m pip install Shopping/requirements.txt
+
+      - name : Check Install Dependencies   
+        run: python -m pip check  
