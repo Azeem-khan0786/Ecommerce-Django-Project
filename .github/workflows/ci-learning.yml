@@ -22,3 +22,8 @@ jobs:
 
       - name: Checkout  Ecommerce repository
         uses: actions/checkout@v7
+
+      - name: Setup Python version  
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12.8'
