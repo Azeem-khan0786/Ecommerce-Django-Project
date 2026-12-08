@@ -33,7 +33,11 @@ jobs:
       - name: Install Dependencies in Github Actions
         run: |
          python -m pip install --upgrade pip    
-         python -m pip install Shopping/requirements.txt
+         python -m pip install -r Shopping/requirements.txt
 
       - name : Check Install Dependencies   
         run: python -m pip check  
+
+      - name: Run Django system checks
+        working-directory: ./Shopping
+        run: python manage.py check
