@@ -48,5 +48,21 @@ jobs:
 
       - name: Start PostgreSQL
         working-directory: Shopping
-        run : docker compose up -d Postgre
+        run :  docker compose up -d postgres
               
+      - name: Run Django checks
+        working-directory: Shopping
+        run: |
+          docker compose run --rm django \
+            python manage.py check
+
+      - name: Run Django tests
+        working-directory: Shopping
+        run: |
+          docker compose run --rm django \
+            python manage.py test
+
+      - name: Cleanup
+        working-directory: Shopping
+        if: always()
+        run: docker compose down
