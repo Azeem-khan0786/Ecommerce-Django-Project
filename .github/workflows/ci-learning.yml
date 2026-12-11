@@ -47,5 +47,6 @@ jobs:
         run: docker compose config -q
 
       - name: Start PostgreSQL
+        working-directory: Shopping
         run : docker compose up -d Postgre
               
