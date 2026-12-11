@@ -41,3 +41,10 @@ jobs:
       - name: Run Django system checks
         working-directory: ./Shopping
         run: python manage.py check
+
+      - name: Validate Docker compose
+        run: docker compose config -q
+
+      - name: Start PostgreSQL
+        run : docker compose up -d Postgre
+              
