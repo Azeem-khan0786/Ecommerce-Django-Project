@@ -8,6 +8,7 @@ on:
 
 jobs:
   learn-github-actions:
+
     runs-on: ubuntu-latest
 
     steps:
@@ -49,6 +50,29 @@ jobs:
       - name: Start PostgreSQL
         working-directory: Shopping
         run :  docker compose up -d postgres
+
+      # DATABASE VERIFICATION 1
+      - name: Check PostgreSQL container status
+        working-directory: Shopping
+        run: docker compose ps postgres
+
+      # DATABASE VERIFICATION 2
+      - name: Check PostgreSQL connection
+        working-directory: Shopping
+        run: |
+          docker compose exec -T postgres \
+            pg_isready -U postgres -d ecommerce_db
+
+      # DATABASE VERIFICATION 3
+      - name: Check Django database connection
+        working-directory: Shopping
+        run: |
+          docker compose run --rm django \
+            python manage.py shell -c "
+          from django.db import connection
+          connection.ensure_connection()
+          print('Django database connected successfully!')
+          "  
               
       - name: Run Django checks
         working-directory: Shopping
@@ -66,3 +90,5 @@ jobs:
         working-directory: Shopping
         if: always()
         run: docker compose down
+
+        
