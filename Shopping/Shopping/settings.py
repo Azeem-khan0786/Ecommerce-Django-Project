@@ -96,16 +96,15 @@ WSGI_APPLICATION = 'Shopping.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.environ.get('POSTGRES_DB', 'ecommerce_db'),
-        'USER': os.environ.get('POSTGRES_USER', 'postgres'),
-        'PASSWORD': os.environ.get('POSTGRES_PASSWORD', '1234'),
-        # 'HOST': os.environ.get('POSTGRES_HOST', 'postgres'),
-        'HOST': os.environ.get('POSTGRES_HOST', 'localhost'),
-        'PORT': os.environ.get('POSTGRES_PORT', '5432'),
+        'NAME': os.getenv('POSTGRES_DB', 'ecommerce_db'),
+        'USER': os.getenv('POSTGRES_USER', 'postgres'),
+        'PASSWORD': os.getenv('POSTGRES_PASSWORD', '1234'),
+        'HOST': os.getenv('POSTGRES_HOST', 'localhost'),
+        'PORT': os.getenv('POSTGRES_PORT', '5432'),
     }
 }
 
-if os.environ.get("RENDER"):
+if os.getenv("RENDER"):
     DATABASES = {
         "default": dj_database_url.parse(os.environ["DATABASE_URL"])
     }
@@ -163,8 +162,8 @@ MEDIA_URL = "/media/"
 PAYPAL_TEST = True # use paypal sandbox
 PAYPAL_RECEIVER_EMAIL = 'businessalibaba@gmail.com' # business sandbox account
 
-# PAYPAL_RECEIVER_EMAIL = os.environ.get("PAYPAL_RECEIVER_EMAIL")
-# PAYPAL_TEST = os.environ.get("PAYPAL_TEST") == "True"
+# PAYPAL_RECEIVER_EMAIL = os.getenv("PAYPAL_RECEIVER_EMAIL")
+# PAYPAL_TEST = os.getenv("PAYPAL_TEST") == "True"
 
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = '/login/'
