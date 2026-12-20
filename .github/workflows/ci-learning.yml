@@ -11,84 +11,82 @@ jobs:
 
     runs-on: ubuntu-latest
 
-    steps:
-      - name: Step 1 - Print welcome message
-        run: echo "Hello from GitHub Actions"
+steps:
+  - name: Step 1 - Print welcome message
+    run: echo "Hello from GitHub Actions"
 
-      - name: Step 2 - Show runner information
-        run: echo "GitHub is executing this job on its runner"
+  - name: Step 2 - Show runner information
+    run: echo "GitHub is executing this job on its runner"
 
-      - name: Step 3 - Check Python version
-        run: |
-          python --version
-          pip --version
+  - name: Checkout Ecommerce repository
+    uses: actions/checkout@v7
 
-      - name: Checkout  Ecommerce repository
-        uses: actions/checkout@v7
+  - name: Setup Python version
+    uses: actions/setup-python@v7
+    with:
+      python-version: '3.12'
 
-      - name: Setup Python version  
-        uses: actions/setup-python@v7
-        with:
-          python-version: '3.12'
+  - name: Step 3 - Check Python version
+    run: |
+      python --version
+      pip --version
 
-      - name: Install Dependencies in Github Actions
-        run: |
-         python -m pip install --upgrade pip    
-         python -m pip install -r Shopping/requirements.txt
+  - name: Install Dependencies in Github Actions
+    run: |
+      python -m pip install --upgrade pip
+      python -m pip install -r Shopping/requirements.txt
 
-      - name : Check Install Dependencies   
-        run: python -m pip check  
+  - name: Check Install Dependencies
+    run: python -m pip check
 
-      - name: Run Django system checks
-        working-directory: ./Shopping
-        run: python manage.py check
+  - name: Check migration files
+    working-directory: Shopping
+    run: python manage.py makemigrations --check --dry-run
 
-      - name: Validate Docker compose
-        working-directory: Shopping
-        run: docker compose config -q
+  - name: Validate Docker compose
+    working-directory: Shopping
+    run: docker compose config -q
 
-      - name: Start PostgreSQL
-        working-directory: Shopping
-        run :  docker compose up -d postgres
+  - name: Start PostgreSQL
+    working-directory: Shopping
+    run: docker compose up -d postgres
 
-      # DATABASE VERIFICATION 1
-      - name: Check PostgreSQL container status
-        working-directory: Shopping
-        run: docker compose ps postgres
+  # DATABASE VERIFICATION 1
+  - name: Check PostgreSQL container status
+    working-directory: Shopping
+    run: docker compose ps postgres
 
-      # DATABASE VERIFICATION 2
-      - name: Check PostgreSQL connection
-        working-directory: Shopping
-        run: |
-          docker compose exec -T postgres \
-            pg_isready -U postgres -d ecommerce_db
+  # DATABASE VERIFICATION 2
+  - name: Check PostgreSQL connection
+    working-directory: Shopping
+    run: |
+      docker compose exec -T postgres \
+        pg_isready -U postgres -d ecommerce_db
 
-      # DATABASE VERIFICATION 3
-      - name: Check Django database connection
-        working-directory: Shopping
-        run: |
-          docker compose run --rm django \
-            python manage.py shell -c "
-          from django.db import connection
-          connection.ensure_connection()
-          print('Django database connected successfully!')
-          "  
-              
-      - name: Run Django checks
-        working-directory: Shopping
-        run: |
-          docker compose run --rm django \
-            python manage.py check
+  # DATABASE VERIFICATION 3
+  - name: Check Django database connection
+    working-directory: Shopping
+    run: |
+      docker compose run --rm django \
+        python manage.py shell -c "
+      from django.db import connection
+      connection.ensure_connection()
+      print('Django database connected successfully!')
+      "
 
-      - name: Run Django tests
-        working-directory: Shopping
-        run: |
-          docker compose run --rm django \
-            python manage.py test
+  - name: Run Django checks
+    working-directory: Shopping
+    run: |
+      docker compose run --rm django \
+        python manage.py check
 
-      - name: Cleanup
-        working-directory: Shopping
-        if: always()
-        run: docker compose down
+  - name: Run Django tests
+    working-directory: Shopping
+    run: |
+      docker compose run --rm django \
+        python manage.py test
 
-        
+  - name: Cleanup
+    working-directory: Shopping
+    if: always()
+    run: docker compose down
